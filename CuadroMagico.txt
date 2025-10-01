@@ -1,0 +1,64 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        
+        int contador = 0; //contador para verificar que todas las filas, columnas y diagonales sumen 15
+        int[][] cuadro = new int[3][3];
+        
+        // Se agregan los numeros de la entrada
+        for(int i = 0; i < 3; i++){
+            String linea = teclado.nextLine();
+            String[] cadena = linea.split(" ");
+            for(int j = 0; j < 3; j++){
+                cuadro[i][j] = Integer.parseInt(cadena[j]);
+            }
+        }
+        
+        //Verficando las filas
+        for(int i = 0; i < 3; i++){
+            int sumaFila = 0; 
+            for(int j = 0; j < 3; j++){
+                sumaFila += cuadro[i][j];
+            }
+             if(sumaFila == 15) {
+                    contador++;
+                }else {
+                    System.out.println("NO");
+                    return;
+                }
+        }
+        
+        // Verficando las columnas
+        for(int i = 0; i < 3; i++){
+            int sumaColumna = 0;
+            for(int j = 0; j < 3; j++){
+                sumaColumna += cuadro[j][i];
+            }
+            if(sumaColumna == 15){
+                contador++;
+            }else {
+                System.out.println("NO");
+                return;
+            }
+        }
+        
+        //Verficando las diagonales
+        int sumaDiag1 = 0; 
+        int sumaDiag2 = 0;  
+        for(int i = 0; i < 3; i++){
+            sumaDiag1 += cuadro[i][i];
+            sumaDiag2 += cuadro[i][3 - 1 - i];
+        }
+        
+        if(sumaDiag1 == 15) contador++;
+        if(sumaDiag2 == 15) contador++;
+        
+        if(contador == 8){
+            System.out.println("SI");
+        }else {
+            System.out.println("NO");
+        }
+    }
+}

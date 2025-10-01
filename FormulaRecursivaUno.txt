@@ -1,0 +1,16 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        
+        int n = teclado.nextInt();
+        System.out.println(formulaUno(n));
+        
+    }
+    
+    public static int formulaUno(int n){
+        if(n <= 5) return 1;
+        else return formulaUno(n - 2) * 5;
+    }
+}

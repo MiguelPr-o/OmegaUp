@@ -1,0 +1,25 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        
+        int n = teclado.nextInt();
+        
+        int numFinal = 1;
+        int numAnterior = 1;
+        int aux; 
+        
+        if (n <= 2) {
+            System.out.println(1 % 2017);
+            return;
+        }
+        for(int i = 2; i < n; i++){
+            aux = numFinal;
+            numFinal = (numFinal + numAnterior) % 2017;
+            numAnterior = aux;
+        }
+
+        System.out.println(numFinal % 2017);
+    }
+}

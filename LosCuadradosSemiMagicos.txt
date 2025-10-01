@@ -1,0 +1,60 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        
+        int n = teclado.nextInt();
+        int[][] matriz = new int[n][n];
+        
+        for(int i = 0; i < n; i++){
+            for(int j = 0; j < n; j++){
+                matriz[i][j] = teclado.nextInt();
+            }
+        }
+        
+        int sumaReferencia = 0;
+        for(int i = 0; i < n; i++){
+            sumaReferencia+= matriz[0][i];
+        }
+        
+        // Verificando filas
+        for(int i = 0; i < n; i++){
+            int sumaFila = 0;
+            for(int j = 0; j < n; j++){
+                sumaFila += matriz[i][j];
+            }
+            if(sumaFila != sumaReferencia){
+                System.out.println(0);
+                return;
+            }
+        }
+        
+        // Verificando columnas
+        for(int i = 0; i < n; i++){
+            int sumaColumna = 0; 
+            for(int j = 0; j < n; j++){
+                sumaColumna += matriz[j][i];
+            }
+            if(sumaColumna != sumaReferencia){
+                System.out.println(0);
+                return;
+            }
+        }
+        
+        //Verificando diagonales
+        int sumaDiag1 = 0;
+        int sumaDiag2 = 0; 
+        for(int i = 0; i < n; i++){
+            sumaDiag1 += matriz[i][i];
+            sumaDiag2 += matriz[i][n - 1 - i];
+        }
+        if(sumaDiag1 != sumaReferencia || sumaDiag2 != sumaReferencia){
+            System.out.println(0);
+            return;
+        }
+        
+        //Si cumple todas las condiciones
+        System.out.println(1);
+    }
+}

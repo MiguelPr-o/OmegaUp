@@ -1,0 +1,28 @@
+import java.util.Arrays;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        
+        int n = teclado.nextInt();
+        int[] array = new int[n];
+        
+        for(int i = 0; i < n; i++){
+            array[i] = teclado.nextInt();
+        }
+        int[] arrayOrdenado = array.clone();
+
+        
+        Arrays.sort(arrayOrdenado);
+        int mediana = arrayOrdenado[n/2];
+        System.out.print(mediana + " ");
+        
+        for(int i = 0; i < n; i++){
+            if(array[i] == mediana){
+                System.out.print(i);
+                    break;
+            }
+        }
+    }
+}

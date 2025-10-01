@@ -1,0 +1,21 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        
+        int a = teclado.nextInt();
+        int b = teclado.nextInt();
+        
+        int factorialA = 1;
+        int factorialB = 1; 
+        for(int i = 1; i <= a; i++){
+            factorialA*= i;
+        }
+        for(int i = 1; i <= b; i++){
+            factorialB *= i;
+        }
+        System.out.println(factorialA / factorialB);
+        
+    }
+}

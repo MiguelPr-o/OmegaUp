@@ -1,0 +1,48 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        
+        String[][] mapa = new String[3][3];
+        
+        for (int i = 0; i < 3; i++) {
+            String linea = teclado.nextLine();
+            for (int j = 0; j < 3; j++) {
+                mapa[i][j] = String.valueOf(linea.charAt(j));
+            }
+        }
+        
+        if(((mapa[0][0].equals("x") && mapa[0][1].equals("x") && mapa[0][2].equals("x")) //revisando las filas
+            || (mapa[1][0].equals("x") && mapa[1][1].equals("x") && mapa[1][2].equals("x"))
+            || (mapa[2][0].equals("x") && mapa[2][1].equals("x") && mapa[2][2].equals("x")))
+                
+            || ((mapa[0][0].equals("x") && mapa[1][0].equals("x") && mapa[2][0].equals("x"))
+            || (mapa[0][1].equals("x") && mapa[1][1].equals("x") && mapa[2][1].equals("x"))
+            || (mapa[0][2].equals("x") && mapa[1][2].equals("x") && mapa[2][2].equals("x"))) //revisando las columnas
+             
+            || ((mapa[0][0].equals("x") && mapa[1][1].equals("x") && mapa[2][2].equals("x")) //revisando las diagonales
+            || (mapa[0][2].equals("x") && mapa[1][1].equals("x") && mapa[2][0].equals("x"))) 
+            ){
+            System.out.println("Roots!:D");
+            
+        }else if (
+            ((mapa[0][0].equals("o") && mapa[0][1].equals("o") && mapa[0][2].equals("o")) // filas
+            || (mapa[1][0].equals("o") && mapa[1][1].equals("o") && mapa[1][2].equals("o"))
+            || (mapa[2][0].equals("o") && mapa[2][1].equals("o") && mapa[2][2].equals("o")))
+    
+            || ((mapa[0][0].equals("o") && mapa[1][0].equals("o") && mapa[2][0].equals("o")) // columnas
+            || (mapa[0][1].equals("o") && mapa[1][1].equals("o") && mapa[2][1].equals("o"))
+            || (mapa[0][2].equals("o") && mapa[1][2].equals("o") && mapa[2][2].equals("o")))
+    
+            || ((mapa[0][0].equals("o") && mapa[1][1].equals("o") && mapa[2][2].equals("o")) // diagonales
+            || (mapa[0][2].equals("o") && mapa[1][1].equals("o") && mapa[2][0].equals("o")))
+        ) {
+            System.out.println("Velafloow 8)");
+        }
+
+        else {
+            System.out.println("Bailo Verta :S");
+        }
+    }
+}

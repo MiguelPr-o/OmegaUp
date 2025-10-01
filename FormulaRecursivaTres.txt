@@ -1,0 +1,17 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        
+        int n = teclado.nextInt();
+        
+        formulaTres(n,1);
+    }
+    
+    public static void formulaTres(int n, int valorInter){
+        System.out.println(valorInter);
+        if(n <= 4) return;
+        formulaTres(n-2, valorInter*5);
+    }
+}
